@@ -13,6 +13,8 @@ from app.application.tracking_controller import TrackingController
 from app.domain.tracking_state import TrackingStatus
 from app.application.reporting_controller import ReportingController
 from app.ui.report_window import ReportWindow
+from app.services.idle_monitor import IdleMonitor
+from app.services.sleep_monitor import SleepMonitor
 
 
 TASKS = [
@@ -24,6 +26,9 @@ TASKS = [
     "AI Study",
     "Wasted Time",
 ]
+
+MONITOR_TICK_MS = 10000
+IDLE_PAUSE_THRESHOLD_SECONDS = 180
 
 def format_duration(seconds: int) -> str:
     minutes = seconds // 60
@@ -49,14 +54,20 @@ class OverlayWindow(QWidget):
 
         self.drag_position = QPoint()
         self.buttons = {}
+        self.idle_monitor = IdleMonitor(
+            idle_threshold_seconds=IDLE_PAUSE_THRESHOLD_SECONDS
+        )
+        self.sleep_monitor = SleepMonitor(
+            expected_tick_seconds=MONITOR_TICK_MS / 1000
+        )
 
         self.init_ui()
         self.render_state()
 
         QTimer.singleShot(0, self.force_on_top)
         self.refresh_timer = QTimer()
-        self.refresh_timer.timeout.connect(self.render_state)
-        self.refresh_timer.start(30000)  # cada 30 segundos
+        self.refresh_timer.timeout.connect(self.handle_monitor_tick)
+        self.refresh_timer.start(MONITOR_TICK_MS)
 
     def force_on_top(self):
         self.setWindowFlag(Qt.WindowStaysOnTopHint, True)
@@ -202,6 +213,7 @@ class OverlayWindow(QWidget):
         print("CLICK:", task_name)
 
         self.tracking_controller.start_task(task_name)
+        self.sleep_monitor.mark_alive()
         self.render_state()
 
         sessions = self.tracking_controller.get_sessions()
@@ -217,6 +229,19 @@ class OverlayWindow(QWidget):
 
     def handle_clear_selection(self):
         self.tracking_controller.clear_selection()
+        self.sleep_monitor.mark_alive()
+        self.render_state()
+
+    def handle_monitor_tick(self):
+        state = self.tracking_controller.get_state()
+        did_sleep = self.sleep_monitor.did_system_sleep()
+
+        if state.status == TrackingStatus.TRACKING_ACTIVE:
+            if did_sleep:
+                self.tracking_controller.pause_for_sleep()
+            elif self.idle_monitor.should_pause_for_idle():
+                self.tracking_controller.pause_for_idle()
+
         self.render_state()
 
     def render_state(self):
