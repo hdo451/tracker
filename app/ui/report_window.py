@@ -24,31 +24,31 @@ class ReportWindow(QWidget):
 
         self.setStyleSheet("""
             QWidget {
-                background-color: #f8f4eb;
-                color: #3f2f22;
+                background-color: #eef3fb;
+                color: #25324a;
                 font-family: 'Avenir Next';
                 font-size: 12px;
             }
 
             QFrame#card {
-                background-color: #fffdf8;
-                border: 1px solid #decfb8;
+                background-color: #f8faff;
+                border: 1px solid #d9e2f2;
                 border-radius: 14px;
             }
 
             QLabel#title {
-                color: #4a3625;
+                color: #243b6b;
                 font-size: 17px;
                 font-weight: 700;
             }
 
             QLabel#hint {
-                color: #6e5a49;
+                color: #71809d;
                 font-size: 11px;
             }
 
             QLabel#sectionLabel {
-                color: #6e5a49;
+                color: #667593;
                 font-size: 11px;
                 font-weight: 600;
                 text-transform: uppercase;
@@ -56,34 +56,34 @@ class ReportWindow(QWidget):
 
             QComboBox {
                 background-color: #ffffff;
-                border: 1px solid #d4c3ab;
+                border: 1px solid #cdd8ea;
                 border-radius: 8px;
                 padding: 6px 8px;
-                color: #3f2f22;
+                color: #31415f;
             }
 
             QTextEdit {
-                background-color: #fffefb;
-                border: 1px solid #e2d5c2;
+                background-color: #ffffff;
+                border: 1px solid #d8e0ee;
                 border-radius: 10px;
                 padding: 8px;
-                color: #342619;
+                color: #2e3b55;
                 font-family: 'Menlo';
                 font-size: 12px;
             }
 
             QPushButton {
-                background-color: #e5f0ff;
-                border: 1px solid #b7cde8;
+                background-color: #e8f1ff;
+                border: 1px solid #b8d1f5;
                 border-radius: 8px;
                 padding: 8px;
-                color: #1f456e;
+                color: #285a96;
                 font-weight: 700;
             }
 
             QPushButton:hover {
-                background-color: #d7e8ff;
-                border-color: #9fbedf;
+                background-color: #dce9ff;
+                border-color: #93b6e8;
             }
         """)
 

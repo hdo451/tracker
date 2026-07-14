@@ -30,6 +30,18 @@ class DatabaseManager:
             WHERE task_name = 'Grupo Educar'
         """)
 
+        cursor.execute("""
+            UPDATE sessions
+            SET task_name = 'PhD'
+            WHERE task_name = 'Job Search'
+        """)
+
+        cursor.execute("""
+            UPDATE sessions
+            SET task_name = 'Hispanic Welth'
+            WHERE task_name = 'Manuel Carvallo'
+        """)
+
         self.conn.commit()
 
     def get_connection(self):

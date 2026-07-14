@@ -23,9 +23,9 @@ from app.services.sleep_monitor import SleepMonitor
 TASKS = [
     "Catholic International University",
     "IA para educar",
-    "Manuel Carvallo",
+    "Hispanic Welth",
     "Future Mind Institute",
-    "Job Search",
+    "PhD",
     "AI Study",
     "Wasted Time",
 ]
@@ -73,51 +73,51 @@ class OverlayWindow(QWidget):
     def init_ui(self):
         self.setStyleSheet("""
             QWidget {
-                color: #2f2419;
+                color: #25324a;
                 font-family: 'Avenir Next';
                 font-size: 12px;
             }
 
             QFrame#card {
-                background-color: #f8f4eb;
-                border: 1px solid #decfb8;
+                background-color: #f8faff;
+                border: 1px solid #d9e2f2;
                 border-radius: 14px;
             }
 
             QLabel#titleLabel {
-                color: #4a3625;
+                color: #243b6b;
                 font-size: 16px;
                 font-weight: 700;
             }
 
             QLabel#subtitleLabel {
-                color: #6e5a49;
+                color: #71809d;
                 font-size: 11px;
             }
 
             QLabel#statusLabel {
-                background-color: #ede3d4;
-                border: 1px solid #d8c7ae;
+                background-color: #eef1ff;
+                border: 1px solid #cfd5f6;
                 border-radius: 8px;
-                color: #4a3625;
+                color: #4b55a5;
                 font-size: 12px;
                 font-weight: 600;
                 padding: 6px;
             }
 
             QPushButton {
-                border: 1px solid #d4c3ab;
+                border: 1px solid #d8e0ee;
                 border-radius: 9px;
                 padding: 7px 10px;
                 text-align: left;
-                background-color: #fffdf8;
-                color: #3f2f22;
+                background-color: #ffffff;
+                color: #31415f;
                 font-weight: 500;
             }
 
             QPushButton:hover {
-                background-color: #f1e7d7;
-                border-color: #bda889;
+                background-color: #f1f4ff;
+                border-color: #aebce0;
             }
 
             QPushButton#reportButton,
@@ -129,27 +129,27 @@ class OverlayWindow(QWidget):
             }
 
             QPushButton#reportButton {
-                background-color: #e5f0ff;
-                border-color: #b7cde8;
-                color: #1f456e;
+                background-color: #e8f1ff;
+                border-color: #b8d1f5;
+                color: #285a96;
             }
 
             QPushButton#addMinutesButton {
-                background-color: #e6f5ea;
-                border-color: #a9cfb4;
-                color: #245334;
+                background-color: #e7f8f1;
+                border-color: #addbc9;
+                color: #257158;
             }
 
             QPushButton#clearButton {
-                background-color: #f4efe6;
-                border-color: #d4c3ab;
-                color: #5f4a37;
+                background-color: #f2edff;
+                border-color: #cec1f0;
+                color: #654ba0;
             }
 
             QPushButton#exitButton {
-                background-color: #ffe8e1;
-                border-color: #e6b8aa;
-                color: #7d3020;
+                background-color: #fff0ee;
+                border-color: #efc2bd;
+                color: #a34c43;
             }
         """)
 
@@ -321,26 +321,26 @@ class OverlayWindow(QWidget):
     def default_button_style(self):
         return """
             QPushButton {
-                background-color: #fffdf8;
-                color: #3f2f22;
-                border: 1px solid #d4c3ab;
+                background-color: #ffffff;
+                color: #31415f;
+                border: 1px solid #d8e0ee;
                 border-radius: 9px;
                 padding: 7px 10px;
                 text-align: left;
                 font-weight: 500;
             }
             QPushButton:hover {
-                background-color: #f1e7d7;
-                border-color: #bda889;
+                background-color: #f1f4ff;
+                border-color: #aebce0;
             }
         """
 
     def active_button_style(self):
         return """
             QPushButton {
-                background-color: #d8f0de;
-                border: 1px solid #89bb96;
-                color: #245334;
+                background-color: #dcf5ec;
+                border: 1px solid #78c7aa;
+                color: #17634d;
                 border-radius: 9px;
                 padding: 7px 10px;
                 text-align: left;
