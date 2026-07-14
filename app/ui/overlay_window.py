@@ -6,6 +6,8 @@ from PySide6.QtWidgets import (
     QFrame,
     QLabel,
     QApplication,
+    QInputDialog,
+    QMessageBox,
 )
 from PySide6.QtCore import Qt, QPoint, QTimer
 
@@ -13,13 +15,14 @@ from app.application.tracking_controller import TrackingController
 from app.domain.tracking_state import TrackingStatus
 from app.application.reporting_controller import ReportingController
 from app.ui.report_window import ReportWindow
+from app.ui.formatters import format_duration
 from app.services.idle_monitor import IdleMonitor
 from app.services.sleep_monitor import SleepMonitor
 
 
 TASKS = [
     "Catholic International University",
-    "Grupo Educar",
+    "IA para educar",
     "Manuel Carvallo",
     "Future Mind Institute",
     "Job Search",
@@ -29,15 +32,6 @@ TASKS = [
 
 MONITOR_TICK_MS = 10000
 IDLE_PAUSE_THRESHOLD_SECONDS = 180
-
-def format_duration(seconds: int) -> str:
-    minutes = seconds // 60
-    hours = minutes // 60
-    minutes = minutes % 60
-
-    if hours > 0:
-        return f"{hours}h {minutes}m"
-    return f"{minutes}m"
 
 class OverlayWindow(QWidget):
     def __init__(self, tracking_controller: TrackingController):
@@ -54,6 +48,7 @@ class OverlayWindow(QWidget):
 
         self.drag_position = QPoint()
         self.buttons = {}
+        self.report_window = None
         self.idle_monitor = IdleMonitor(
             idle_threshold_seconds=IDLE_PAUSE_THRESHOLD_SECONDS
         )
@@ -126,6 +121,7 @@ class OverlayWindow(QWidget):
             }
 
             QPushButton#reportButton,
+            QPushButton#addMinutesButton,
             QPushButton#clearButton,
             QPushButton#exitButton {
                 text-align: center;
@@ -136,6 +132,12 @@ class OverlayWindow(QWidget):
                 background-color: #e5f0ff;
                 border-color: #b7cde8;
                 color: #1f456e;
+            }
+
+            QPushButton#addMinutesButton {
+                background-color: #e6f5ea;
+                border-color: #a9cfb4;
+                color: #245334;
             }
 
             QPushButton#clearButton {
@@ -181,11 +183,19 @@ class OverlayWindow(QWidget):
 
         self.report_button = QPushButton("Open Reports")
         self.report_button.setObjectName("reportButton")
+        self.report_button.setCursor(Qt.PointingHandCursor)
         self.report_button.clicked.connect(self.open_reports)
         actions_layout.addWidget(self.report_button)
 
+        self.add_minutes_button = QPushButton("Add Minutes")
+        self.add_minutes_button.setObjectName("addMinutesButton")
+        self.add_minutes_button.setCursor(Qt.PointingHandCursor)
+        self.add_minutes_button.clicked.connect(self.handle_add_minutes)
+        actions_layout.addWidget(self.add_minutes_button)
+
         self.clear_button = QPushButton("Clear")
         self.clear_button.setObjectName("clearButton")
+        self.clear_button.setCursor(Qt.PointingHandCursor)
         self.clear_button.clicked.connect(self.handle_clear_selection)
         actions_layout.addWidget(self.clear_button)
 
@@ -194,6 +204,7 @@ class OverlayWindow(QWidget):
         for task in TASKS:
             btn = QPushButton(task)
             btn.setCheckable(True)
+            btn.setCursor(Qt.PointingHandCursor)
             btn.clicked.connect(lambda checked, t=task: self.handle_task_click(t))
             btn.setStyleSheet(self.default_button_style())
             layout.addWidget(btn)
@@ -201,6 +212,7 @@ class OverlayWindow(QWidget):
 
         self.exit_button = QPushButton("Exit")
         self.exit_button.setObjectName("exitButton")
+        self.exit_button.setCursor(Qt.PointingHandCursor)
         self.exit_button.clicked.connect(self.close_app)
         layout.addWidget(self.exit_button)
 
@@ -231,6 +243,38 @@ class OverlayWindow(QWidget):
         self.tracking_controller.clear_selection()
         self.sleep_monitor.mark_alive()
         self.render_state()
+
+    def handle_add_minutes(self):
+        task_name, accepted_task = QInputDialog.getItem(
+            self,
+            "Add Minutes",
+            "Task:",
+            TASKS,
+            0,
+            False,
+        )
+
+        if not accepted_task:
+            return
+
+        minutes, accepted_minutes = QInputDialog.getInt(
+            self,
+            "Add Minutes",
+            "Minutes:",
+            15,
+            1,
+            720,
+            1,
+        )
+
+        if not accepted_minutes:
+            return
+
+        try:
+            self.tracking_controller.add_manual_minutes(task_name, minutes)
+            self.render_state()
+        except ValueError as error:
+            QMessageBox.warning(self, "Cannot add minutes", str(error))
 
     def handle_monitor_tick(self):
         state = self.tracking_controller.get_state()
@@ -321,12 +365,22 @@ class OverlayWindow(QWidget):
             event.accept()
 
     def open_reports(self):
+        if self.report_window is not None:
+            self.report_window.show()
+            self.report_window.raise_()
+            self.report_window.activateWindow()
+            return
+
         reporting_controller = ReportingController(
-        self.tracking_controller.session_repository
+            self.tracking_controller.session_repository
         )
 
         self.report_window = ReportWindow(reporting_controller)
+        self.report_window.destroyed.connect(self._on_report_window_destroyed)
         self.report_window.show()
+
+    def _on_report_window_destroyed(self):
+        self.report_window = None
 
     def close_app(self):
         print("EXIT CLICKED")

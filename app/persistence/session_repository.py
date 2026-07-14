@@ -22,6 +22,23 @@ class SessionRepository:
 
         return cursor.lastrowid
 
+    def save_closed_session(self, session: Session) -> int:
+        cursor = self.conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO sessions (task_name, start_time, end_time, duration_seconds)
+            VALUES (?, ?, ?, ?)
+        """, (
+            session.task_name,
+            session.start_time.isoformat(),
+            session.end_time.isoformat() if session.end_time else None,
+            session.duration_seconds,
+        ))
+
+        self.conn.commit()
+
+        return cursor.lastrowid
+
     def close_session(self, session_id: int, end_time: datetime, duration: int):
         cursor = self.conn.cursor()
 

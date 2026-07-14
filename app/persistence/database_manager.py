@@ -24,6 +24,12 @@ class DatabaseManager:
             )
         """)
 
+        cursor.execute("""
+            UPDATE sessions
+            SET task_name = 'IA para educar'
+            WHERE task_name = 'Grupo Educar'
+        """)
+
         self.conn.commit()
 
     def get_connection(self):

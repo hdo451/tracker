@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import List, Optional
 
 from app.persistence.database_manager import DatabaseManager
@@ -69,6 +69,27 @@ class TrackingController:
         )
 
         return self._state
+
+    def add_manual_minutes(self, task_name: str, minutes: int):
+        clean_task_name = task_name.strip() if task_name else ""
+
+        if not clean_task_name:
+            raise ValueError("Task name cannot be empty.")
+
+        if minutes <= 0:
+            raise ValueError("Minutes must be greater than zero.")
+
+        end_time = datetime.now()
+        start_time = end_time - timedelta(minutes=minutes)
+
+        session = Session(
+            task_name=clean_task_name,
+            start_time=start_time,
+            end_time=end_time,
+        )
+
+        session.id = self.session_repository.save_closed_session(session)
+        self._sessions.append(session)
 
     def pause_for_idle(self) -> TrackingState:
         now = datetime.now()

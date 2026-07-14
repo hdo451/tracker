@@ -10,16 +10,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.application.reporting_controller import ReportingController
-
-
-def format_duration(seconds: int):
-    minutes = seconds // 60
-    hours = minutes // 60
-    minutes = minutes % 60
-
-    if hours > 0:
-        return f"{hours}h {minutes}m"
-    return f"{minutes}m"
+from app.ui.formatters import format_duration
 
 
 class ReportWindow(QWidget):
