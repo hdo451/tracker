@@ -1,0 +1,12 @@
+The Core Shift:
+Instrumental vs. Normative
+WHERE WE WERE: WHERE WE ARE GOING:
+Instrumental Analysis Normative Judgment
+- Focus: “Can we do it?” - Focus: “Should we do it?”
+- Metric: Efficiency & - Metric: Rightness & Ethics
+Optimization
+- Method: Failure Mode - Method: Managing Irreducible
+Analysis / Data Tensions
+- Goal: Functional Requirements - Goal: Acceptable Losses
+Key Insight: We are moving from optimization to judging trade-offs in three a--
+reas: Transparency vs. Trust, Ease vs. Agency, and Sacred Values vs. Efficiency.

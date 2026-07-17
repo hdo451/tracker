@@ -1,0 +1,8 @@
+Act Il: The Tyranny of Interfaces
+Soft Tyranny and ‘Intuitive’ Design
+
+Command Line Interface Single Glossy Button
+High Agency / High Difficulty Low Agency / High Ease
+“Moore’s law says computers are becoming exponentially more powerful...
+meanwhile our user interfaces are making us more and more powerless.”
+- Oliver Meredith Cox

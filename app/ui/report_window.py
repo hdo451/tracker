@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 
 from app.application.reporting_controller import ReportingController
 from app.ui.formatters import format_duration
+from app.ui.brand import TrackerLogo
 
 
 class ReportWindow(QWidget):
@@ -24,66 +25,66 @@ class ReportWindow(QWidget):
 
         self.setStyleSheet("""
             QWidget {
-                background-color: #eef3fb;
-                color: #25324a;
+                background-color: #11161b;
+                color: #e6eaee;
                 font-family: 'Avenir Next';
                 font-size: 12px;
             }
 
             QFrame#card {
-                background-color: #f8faff;
-                border: 1px solid #d9e2f2;
-                border-radius: 14px;
+                background-color: #171c22;
+                border: 1px solid #4b555f;
+                border-radius: 18px;
             }
 
             QLabel#title {
-                color: #243b6b;
+                color: #f4f6f8;
                 font-size: 17px;
                 font-weight: 700;
             }
 
             QLabel#hint {
-                color: #71809d;
+                color: #929ca6;
                 font-size: 11px;
             }
 
             QLabel#sectionLabel {
-                color: #667593;
+                color: #a8b0b8;
                 font-size: 11px;
                 font-weight: 600;
                 text-transform: uppercase;
             }
 
             QComboBox {
-                background-color: #ffffff;
-                border: 1px solid #cdd8ea;
+                background-color: #242b32;
+                border: 1px solid #58636e;
                 border-radius: 8px;
                 padding: 6px 8px;
-                color: #31415f;
+                color: #e6eaee;
             }
 
             QTextEdit {
-                background-color: #ffffff;
-                border: 1px solid #d8e0ee;
+                background-color: #20262c;
+                border: 1px solid #46505a;
                 border-radius: 10px;
                 padding: 8px;
-                color: #2e3b55;
+                color: #dce1e5;
                 font-family: 'Menlo';
                 font-size: 12px;
             }
 
             QPushButton {
-                background-color: #e8f1ff;
-                border: 1px solid #b8d1f5;
+                background-color: #173b38;
+                border: 1px solid #31877d;
                 border-radius: 8px;
                 padding: 8px;
-                color: #285a96;
+                color: #a8f0e6;
                 font-weight: 700;
             }
 
             QPushButton:hover {
-                background-color: #dce9ff;
-                border-color: #93b6e8;
+                background-color: #20504b;
+                border-color: #43b8aa;
             }
         """)
 
@@ -96,13 +97,19 @@ class ReportWindow(QWidget):
         layout.setSpacing(10)
         layout.setContentsMargins(14, 14, 14, 14)
 
-        title = QLabel("Activity Reports")
+        header = QHBoxLayout()
+        heading = QVBoxLayout()
+        heading.setSpacing(2)
+        title = QLabel("ACTIVITY REPORTS")
         title.setObjectName("title")
-        layout.addWidget(title)
+        heading.addWidget(title)
 
         hint = QLabel("View your tracked time grouped by period")
         hint.setObjectName("hint")
-        layout.addWidget(hint)
+        heading.addWidget(hint)
+        header.addLayout(heading, 1)
+        header.addWidget(TrackerLogo(size=42))
+        layout.addLayout(header)
 
         section = QLabel("Period")
         section.setObjectName("sectionLabel")

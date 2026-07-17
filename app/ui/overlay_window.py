@@ -8,8 +8,10 @@ from PySide6.QtWidgets import (
     QApplication,
     QInputDialog,
     QMessageBox,
+    QGraphicsDropShadowEffect,
 )
 from PySide6.QtCore import Qt, QPoint, QTimer
+from PySide6.QtGui import QColor
 
 from app.application.tracking_controller import TrackingController
 from app.domain.tracking_state import TrackingStatus
@@ -18,6 +20,7 @@ from app.ui.report_window import ReportWindow
 from app.ui.formatters import format_duration
 from app.services.idle_monitor import IdleMonitor
 from app.services.sleep_monitor import SleepMonitor
+from app.ui.brand import TrackerLogo
 
 
 TASKS = [
@@ -73,51 +76,51 @@ class OverlayWindow(QWidget):
     def init_ui(self):
         self.setStyleSheet("""
             QWidget {
-                color: #25324a;
+                color: #e6eaee;
                 font-family: 'Avenir Next';
                 font-size: 12px;
             }
 
             QFrame#card {
-                background-color: #f8faff;
-                border: 1px solid #d9e2f2;
-                border-radius: 14px;
+                background-color: #171c22;
+                border: 1px solid #4b555f;
+                border-radius: 18px;
             }
 
             QLabel#titleLabel {
-                color: #243b6b;
-                font-size: 16px;
+                color: #f4f6f8;
+                font-size: 18px;
                 font-weight: 700;
             }
 
             QLabel#subtitleLabel {
-                color: #71809d;
+                color: #929ca6;
                 font-size: 11px;
             }
 
             QLabel#statusLabel {
-                background-color: #eef1ff;
-                border: 1px solid #cfd5f6;
-                border-radius: 8px;
-                color: #4b55a5;
+                background-color: #20272e;
+                border: 1px solid #58636e;
+                border-radius: 10px;
+                color: #a8f0e6;
                 font-size: 12px;
                 font-weight: 600;
-                padding: 6px;
+                padding: 8px;
             }
 
             QPushButton {
-                border: 1px solid #d8e0ee;
-                border-radius: 9px;
-                padding: 7px 10px;
+                border: 1px solid #46505a;
+                border-radius: 10px;
+                padding: 8px 10px;
                 text-align: left;
-                background-color: #ffffff;
-                color: #31415f;
+                background-color: #242b32;
+                color: #dce1e5;
                 font-weight: 500;
             }
 
             QPushButton:hover {
-                background-color: #f1f4ff;
-                border-color: #aebce0;
+                background-color: #303840;
+                border-color: #7d8994;
             }
 
             QPushButton#reportButton,
@@ -129,27 +132,27 @@ class OverlayWindow(QWidget):
             }
 
             QPushButton#reportButton {
-                background-color: #e8f1ff;
-                border-color: #b8d1f5;
-                color: #285a96;
+                background-color: #2c343c;
+                border-color: #697580;
+                color: #eef1f3;
             }
 
             QPushButton#addMinutesButton {
-                background-color: #e7f8f1;
-                border-color: #addbc9;
-                color: #257158;
+                background-color: #173b38;
+                border-color: #31877d;
+                color: #a8f0e6;
             }
 
             QPushButton#clearButton {
-                background-color: #f2edff;
-                border-color: #cec1f0;
-                color: #654ba0;
+                background-color: #30353a;
+                border-color: #646e77;
+                color: #cbd1d6;
             }
 
             QPushButton#exitButton {
-                background-color: #fff0ee;
-                border-color: #efc2bd;
-                color: #a34c43;
+                background-color: #342528;
+                border-color: #75474d;
+                color: #e9b7bc;
             }
         """)
 
@@ -159,19 +162,30 @@ class OverlayWindow(QWidget):
 
         card = QFrame()
         card.setObjectName("card")
+        shadow = QGraphicsDropShadowEffect(card)
+        shadow.setBlurRadius(28)
+        shadow.setOffset(0, 8)
+        shadow.setColor(QColor(0, 0, 0, 145))
+        card.setGraphicsEffect(shadow)
         layout = QVBoxLayout()
         layout.setSpacing(8)
         layout.setContentsMargins(12, 12, 12, 12)
 
-        title_label = QLabel("Time Tracker")
-        title_label.setObjectName("titleLabel")
-        title_label.setAlignment(Qt.AlignCenter)
-        layout.addWidget(title_label)
+        header_layout = QHBoxLayout()
+        header_layout.setSpacing(10)
 
-        subtitle_label = QLabel("Drag this window to move it")
+        heading_layout = QVBoxLayout()
+        heading_layout.setSpacing(1)
+        title_label = QLabel("TIME TRACKER")
+        title_label.setObjectName("titleLabel")
+        heading_layout.addWidget(title_label)
+
+        subtitle_label = QLabel("FOCUS • MEASURE • IMPROVE")
         subtitle_label.setObjectName("subtitleLabel")
-        subtitle_label.setAlignment(Qt.AlignCenter)
-        layout.addWidget(subtitle_label)
+        heading_layout.addWidget(subtitle_label)
+        header_layout.addLayout(heading_layout, 1)
+        header_layout.addWidget(TrackerLogo(size=46), 0, Qt.AlignTop | Qt.AlignRight)
+        layout.addLayout(header_layout)
 
         self.status_label = QLabel("No task selected")
         self.status_label.setObjectName("statusLabel")
@@ -219,7 +233,7 @@ class OverlayWindow(QWidget):
         card.setLayout(layout)
         root_layout.addWidget(card)
         self.setLayout(root_layout)
-        self.resize(320, 460)
+        self.resize(340, 490)
 
     def handle_task_click(self, task_name: str):
         print("CLICK:", task_name)
@@ -321,28 +335,28 @@ class OverlayWindow(QWidget):
     def default_button_style(self):
         return """
             QPushButton {
-                background-color: #ffffff;
-                color: #31415f;
-                border: 1px solid #d8e0ee;
-                border-radius: 9px;
-                padding: 7px 10px;
+                background-color: #242b32;
+                color: #dce1e5;
+                border: 1px solid #46505a;
+                border-radius: 10px;
+                padding: 8px 10px;
                 text-align: left;
                 font-weight: 500;
             }
             QPushButton:hover {
-                background-color: #f1f4ff;
-                border-color: #aebce0;
+                background-color: #303840;
+                border-color: #7d8994;
             }
         """
 
     def active_button_style(self):
         return """
             QPushButton {
-                background-color: #dcf5ec;
-                border: 1px solid #78c7aa;
-                color: #17634d;
-                border-radius: 9px;
-                padding: 7px 10px;
+                background-color: #17443f;
+                border: 1px solid #43b8aa;
+                color: #c3fff6;
+                border-radius: 10px;
+                padding: 8px 10px;
                 text-align: left;
                 font-weight: 700;
             }
